@@ -1,0 +1,74 @@
+====================================================================
+BI TAX v2.0.0 — HUONG DAN CAI DAT & CAP NHAT ONLINE (CHROME & EDGE)
+Kenh cap nhat: https://github.com/thanhtran209/bi-tax-updates
+Extension ID : famkjhelndccjlikdlofbdbncikkfdfc
+====================================================================
+
+I. CAI DAT 1 LAN TREN MAY WINDOWS CA NHAN / VAN PHONG (KHUYEN DUNG)
+   (Ap dung cho MOI may Windows 10/11, khong can quyen Admin,
+    khong can join Domain, chay cho ca Google Chrome va Microsoft Edge)
+
+   Buoc 1: Chay file "cai_dat_bitax_online.bat" (click dup binh thuong).
+           - Script tu dong tai ban Bi Tax moi nhat tu GitHub,
+             kiem tra ma bam SHA-256, giai nen san vao:
+             %LOCALAPPDATA%\BiTax\ext
+           - Tu dong dang ky tac vu ngam kiem tra cap nhat moi 4 gio
+             va moi khi khoi dong Windows.
+           - Tu dong copy duong dan thu muc vao Clipboard.
+
+   Buoc 2: Nap 1 LAN DUY NHAT vao Chrome va/hoac Edge:
+           - Mo chrome://extensions (hoac edge://extensions)
+           - Bat "Developer mode" (Che do danh cho nha phat trien)
+           - Bam "Load unpacked" (Tai tien ich da giai nen)
+           - Bam Ctrl+V -> Enter -> chon "Select Folder"
+
+   TU CAC BAN SAU (v2.0.1, v2.1.0, ...):
+   - Ban KHONG BAO GIO phai tai file ZIP hay giai nen lai nua!
+   - May tinh tu dong dong bo ma nguon moi ve %LOCALAPPDATA%\BiTax\ext.
+   - Khi mo Chrome/Edge lan sau (hoac bam nut "Tai lai" ngay tren popup
+     Bi Tax khi thay thong bao co ban moi), ban moi se hoat dong ngay.
+   - Muon ep dong bo ngay lap tuc (khong doi 4 gio): chay file
+     %LOCALAPPDATA%\BiTax\cap_nhat_bitax_ngay.bat
+
+   Go bo: Chay file "go_bo_bitax_online.bat".
+
+--------------------------------------------------------------------
+
+II. CAI DAT QUA ENTERPRISE POLICY (CHI DANH CHO MAY CONG TY JOIN DOMAIN)
+    (Luu y: Chrome/Edge tren Windows khong join Active Directory Domain
+     se tu dong bo qua chinh sach ExtensionInstallForcelist voi CRX tu host.)
+
+    - Click chuot phai vao "cai_dat_bitax_enterprise.bat" -> Run as administrator.
+    - Khoi dong lai Chrome/Edge -> kiem tra tai chrome://policy hoac edge://policy.
+    - Go bo: chay "go_cai_dat_bitax_enterprise_chrome_edge.reg" voi quyen Admin.
+
+--------------------------------------------------------------------
+
+III. CACH DAY BAN CAP NHAT MOI SAU NAY (CHO NGUOI QUAN TRI)
+
+   1. Sua ma nguon trong thu muc bi-tax/ va tang so "version" trong
+      bi-tax/manifest.json (vi du: "2.0.0" -> "2.0.1").
+
+   2. Chay lenh dong goi (GIU NGUYEN file khoa bi mat private-key/bitax.pem
+      de khong doi Extension ID!):
+
+      node scripts/pack_crx3.js ^
+        --src ./bi-tax ^
+        --key ./private-key/bitax.pem ^
+        --out ./release ^
+        --repo thanhtran209/bi-tax-updates ^
+        --notes "Mo ta ngan gon thay doi ban 2.0.1"
+
+   3. Copy cac file sau tu thu muc release/ sang repo GitHub
+      thanhtran209/bi-tax-updates va git push len nhanh main:
+      - bi-tax.crx
+      - bi-tax-latest.zip
+      - updates.xml
+      - version.json
+      - bitax_updater.ps1
+      - cai_dat_bitax_online.bat
+      - go_bo_bitax_online.bat
+
+   [CANH BAO BAO MAT]
+   TUYET DOI KHONG push file "private-key/bitax.pem" len GitHub cong khai!
+   File bitax.pem da duoc sao luu rieng trong thu muc Google Drive cua ban.

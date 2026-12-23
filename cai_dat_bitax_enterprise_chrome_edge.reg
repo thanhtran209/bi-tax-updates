@@ -1,0 +1,23 @@
+Windows Registry Editor Version 5.00
+
+; Bi Tax Auto-Update Enterprise Policy Installer for Google Chrome & Microsoft Edge (Windows AD Domain)
+; Extension ID: famkjhelndccjlikdlofbdbncikkfdfc
+; Update URL: https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/updates.xml
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\ExtensionInstallForcelist]
+"101"="famkjhelndccjlikdlofbdbncikkfdfc;https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/updates.xml"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\ExtensionInstallAllowlist]
+"101"="famkjhelndccjlikdlofbdbncikkfdfc"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Google\Chrome\ExtensionInstallSources]
+"101"="https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/*"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallForcelist]
+"101"="famkjhelndccjlikdlofbdbncikkfdfc;https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/updates.xml"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallAllowlist]
+"101"="famkjhelndccjlikdlofbdbncikkfdfc"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge\ExtensionInstallSources]
+"101"="https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/*"

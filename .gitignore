@@ -1,0 +1,6 @@
+# Never commit private CRX signing keys
+*.pem
+*.key
+private-key/
+.DS_Store
+Thumbs.db
