@@ -1,11 +1,11 @@
 {
-  "version": "2.0.0",
+  "version": "2.0.1",
   "extensionId": "famkjhelndccjlikdlofbdbncikkfdfc",
-  "sha256Zip": "a29cc25f9e8a71f1dff326a59ca0279dbc1b0d90af350dcafa5befe4b6d210d2",
+  "sha256Zip": "48a9c88dba7da42804ef1d413edf8b95ec918e33755a73c1ca2472ba5e203d33",
   "sha256Crx": "eb9e95d9c8263d53855795fc146273d4920802ac1e0efb3689b788a84df11843",
   "zipUrl": "https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/bi-tax-latest.zip",
   "crxUrl": "https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/bi-tax.crx",
   "updatesUrl": "https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/updates.xml",
-  "releasedAt": "2026-12-23T12:14:38.546Z",
-  "notes": "Bi Tax v2.0.0 - Tai ho so thue & hoa don chong loi + Cap nhat online"
+  "releasedAt": "2026-12-23T16:14:00.000Z",
+  "notes": "Bi Tax v2.0.1 - Sua loi luu ten file & mo Excel, giao dien nut moi, mac dinh URL OCR"
 }
