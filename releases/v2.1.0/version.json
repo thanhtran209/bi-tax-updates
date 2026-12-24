@@ -1,0 +1,11 @@
+{
+  "version": "2.1.0",
+  "extensionId": "famkjhelndccjlikdlofbdbncikkfdfc",
+  "sha256Zip": "5d3bb7791aae11f8c91a8df991e9cce29d738bd8b1d2559bf9aca462cd22eba6",
+  "sha256Crx": "b4f0016dda8fa48539a8283d8a98f0a9c5b4a0d39430b55b575244eaefeeef7e",
+  "zipUrl": "https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/releases/v2.1.0/bi-tax-v2.1.0.zip",
+  "crxUrl": "https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/releases/v2.1.0/bi-tax-v2.1.0.crx",
+  "releaseMode": "manual-migration",
+  "releasedAt": "2026-12-24",
+  "notes": "Đăng nhập Google, cấp quyền theo tài khoản, OCR qua máy chủ. Chưa đưa vào lịch cập nhật tự động của bản cũ."
+}
