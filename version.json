@@ -1,13 +1,13 @@
 {
   "version": "2.1.2",
   "extensionId": "famkjhelndccjlikdlofbdbncikkfdfc",
-  "sha256Zip": "ba7420793d7822e13afb6ecc352cc789b13979ba7904cea67fa319015a150c57",
+  "sha256Zip": "f87b67d6bc3b0ebb299c2864dd56a28c09b07b7ba8fed5195cb0faca36048fc0",
   "sha256Crx": "eb9e95d9c8263d53855795fc146273d4920802ac1e0efb3689b788a84df11843",
   "zipUrl": "https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/bi-tax-latest.zip",
   "crxUrl": "https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/bi-tax.crx",
   "updatesUrl": "https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/updates.xml",
   "releasedAt": "2026-12-25",
-  "notes": "Bi Tax v2.1.2 Legacy: nhận diện captcha tức thì (bỏ chờ 600ms, throttle 80ms), cache quyền 20 phút trong chrome.storage.session, gọn header popup, đồng bộ số phiên bản động trong file xuất.",
+  "notes": "Bi Tax v2.1.2 Legacy: sửa bỏ sót captcha trong modal Đăng nhập hoadondientu, nhận diện captcha tức thì (throttle 80ms), cache quyền 20 phút trong chrome.storage.session, gọn header popup, đồng bộ số phiên bản động trong file xuất.",
   "zipIdentityMode": "unpacked-path",
   "crxVersion": "2.0.0",
   "releaseMode": "legacy-auto-zip"
