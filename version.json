@@ -1,13 +1,13 @@
 {
   "version": "2.1.2",
   "extensionId": "famkjhelndccjlikdlofbdbncikkfdfc",
-  "sha256Zip": "27b9789f3ef5cba2925a904de093a4cb5109d8d1352f736676288e53c87ce9f7",
+  "sha256Zip": "9acd8652a35718bd5be35d57f34f9eddad34d24c42325cca759290bb76296aa0",
   "sha256Crx": "eb9e95d9c8263d53855795fc146273d4920802ac1e0efb3689b788a84df11843",
   "zipUrl": "https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/bi-tax-latest.zip",
   "crxUrl": "https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/bi-tax.crx",
   "updatesUrl": "https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/updates.xml",
   "releasedAt": "2026-12-25",
-  "notes": "Bi Tax v2.1.2 Legacy: tối ưu tốc độ OCR (bỏ 2 lượt kiểm tra quyền thừa trước OCR), gọn giao diện header popup, đồng bộ số phiên bản động trong file xuất.",
+  "notes": "Bi Tax v2.1.2 Legacy: giữ luồng OCR ổn định và cache kiểm tra quyền 20 phút, gọn giao diện header popup, đồng bộ số phiên bản động trong file xuất.",
   "zipIdentityMode": "unpacked-path",
   "crxVersion": "2.0.0",
   "releaseMode": "legacy-auto-zip"

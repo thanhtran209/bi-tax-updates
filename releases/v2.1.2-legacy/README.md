@@ -3,11 +3,11 @@
 Bản tự cập nhật cho bộ cài Windows cũ (unpacked, không `manifest.key`). Giữ nguyên `%LOCALAPPDATA%\BiTax\ext` và không gỡ extension; Chrome giữ ID dựa vào đường dẫn và cấu hình theo ID. Kênh CRX (`bi-tax.crx`, `updates.xml`) vẫn độc lập ở `v2.0.0`.
 
 - ZIP: [bi-tax-v2.1.2-legacy.zip](bi-tax-v2.1.2-legacy.zip)
-- SHA-256: `27b9789f3ef5cba2925a904de093a4cb5109d8d1352f736676288e53c87ce9f7`
+- SHA-256: `9acd8652a35718bd5be35d57f34f9eddad34d24c42325cca759290bb76296aa0`
 - Trạng thái: **chờ chủ dự án pilot Windows & duyệt merge** (chưa phát hành lên nhánh `main`).
 
 ## Thay đổi chính
-1. **Tối ưu tốc độ OCR (Lớp 2)**: bỏ 2 lượt gọi `op=status` thừa trước `op=ocr` trong `background.js`; `op=ocr` vẫn kiểm tra đầy đủ JWT, phiên, quyền `approved` và rate limit trên server. Chỉ gọi `BiAuth.status()` khi cần kiểm tra quyền admin để fallback sang Gemini.
+1. **Giữ luồng OCR ổn định + cache kiểm tra quyền 20 phút**: khôi phục luồng `solveCaptchaWithGemini` / `onMessage` từ `v2.1.1` (tự động đọc mã ổn định); thay cache 10 giây bằng cache chỉ lưu trạng thái `approved` trong **20 phút** ở cả `lib/bi-auth-gate.js` và `background.js`. Tự xóa cache khi đăng xuất, bấm kiểm tra quyền, hoặc khi `op=ocr` trả `401`/`403` (server vẫn xác thực đầy đủ mỗi lượt OCR).
 2. **Gọn giao diện header popup**: đặt badge phiên bản cạnh logo Bi Tax; đưa email, ô trạng thái (xanh lá khi được cấp quyền / đỏ cho các trạng thái khác), nút tròn cam kiểm tra quyền (icon vòng xoáy) và nút tròn đỏ đăng xuất lên thanh header. Thẻ đăng nhập chỉ hiển thị khi chưa được cấp quyền.
 3. **Đồng bộ số phiên bản động**: thay các chuỗi `v2.0.0` / `v2.0.1` viết cứng trong file xuất báo cáo (`dvc_downloader.js`, `etax_downloader.js`, `hddt_downloader.js`, `ncc_downloader.js`), banner EFY, tiêu đề bảng tải, `content.js` và `lib/bitax_theme.js` bằng `chrome.runtime.getManifest().version`; cập nhật `README.txt`.
 
