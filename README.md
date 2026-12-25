@@ -1,6 +1,6 @@
 # Bi Tax — Kênh Cập Nhật Online (Chrome & Microsoft Edge)
 
-- **Phiên bản hiện tại**: `v2.0.0`
+- **Phiên bản hiện tại**: `v2.1.2` (Legacy ZIP tự cập nhật) · Kênh CRX độc lập: `v2.0.0`
 - **Extension ID cố định**: `famkjhelndccjlikdlofbdbncikkfdfc`
 - **Update Manifest (`updates.xml`)**: `https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/updates.xml`
 - **Version Metadata (`version.json`)**: `https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/version.json`
