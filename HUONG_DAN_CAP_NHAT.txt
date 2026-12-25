@@ -1,5 +1,5 @@
 ====================================================================
-BI TAX v2.1.2 — HUONG DAN CAI DAT & CAP NHAT ONLINE (CHROME & EDGE)
+BI TAX v2.1.3 — HUONG DAN CAI DAT & CAP NHAT ONLINE (CHROME & EDGE)
 Kenh cap nhat: https://github.com/thanhtran209/bi-tax-updates
 Extension ID : famkjhelndccjlikdlofbdbncikkfdfc
 ====================================================================
