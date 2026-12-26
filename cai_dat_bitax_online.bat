@@ -10,14 +10,14 @@ echo.
 set "ROOT=%LOCALAPPDATA%\BiTax"
 set "EXTDIR=%ROOT%\ext"
 set "PS1=%ROOT%\bitax_updater.ps1"
-set "STARTUP_VBS=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\BiTaxAutoUpdate.vbs"
+set "LEGACY_VBS=%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\BiTaxAutoUpdate.vbs"
 if not exist "%ROOT%" mkdir "%ROOT%"
 
 echo [1/4] Cai dat trinh dong bo bitax_updater.ps1...
 if exist "%~dp0bitax_updater.ps1" (
   copy /Y "%~dp0bitax_updater.ps1" "%PS1%" >nul
 ) else (
-  powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/bitax_updater.ps1' -OutFile '%PS1%' -UseBasicParsing"
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/main/bitax_updater.ps1' -OutFile $env:LOCALAPPDATA\BiTax\bitax_updater.ps1 -UseBasicParsing"
 )
 if not exist "%PS1%" (
   echo [LOI] Khong tai duoc bitax_updater.ps1. Kiem tra ket noi mang.
@@ -34,11 +34,11 @@ if errorlevel 1 (
 )
 
 echo [3/4] Dang ky tu dong kiem tra cap nhat ngam (moi 4 gio + khi mo may)...
+if exist "%LEGACY_VBS%" del /F /Q "%LEGACY_VBS%" >nul 2>&1
 schtasks /Create /F /TN "BiTaxAutoUpdate" /SC HOURLY /MO 4 /TR "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \"%PS1%\"" >nul 2>&1
-(
-  echo Set objShell = CreateObject("WScript.Shell"^)
-  echo objShell.Run "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File """ ^& CreateObject("WScript.Shell"^).ExpandEnvironmentStrings("%%LOCALAPPDATA%%\BiTax\bitax_updater.ps1"^) ^& """", 0, False
-) > "%STARTUP_VBS%"
+if errorlevel 1 echo [CANH BAO] Khong tao duoc tac vu BiTaxAutoUpdate moi 4 gio.
+schtasks /Create /F /TN "BiTaxAutoUpdateLogon" /SC ONLOGON /TR "powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File \"%PS1%\"" >nul 2>&1
+if errorlevel 1 echo [CANH BAO] Khong tao duoc tac vu BiTaxAutoUpdateLogon khi mo may.
 
 (
   echo @echo off
@@ -50,7 +50,7 @@ schtasks /Create /F /TN "BiTaxAutoUpdate" /SC HOURLY /MO 4 /TR "powershell.exe -
 ) > "%ROOT%\cap_nhat_bitax_ngay.bat"
 
 echo [4/4] Sao chep duong dan thu muc vao Clipboard...
-echo %EXTDIR%| clip
+<nul set /p="%EXTDIR%"| clip
 
 echo.
 echo ================================================================
