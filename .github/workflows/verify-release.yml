@@ -1,0 +1,43 @@
+name: Verify Bi Tax Release Artifacts
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify version.json hashes and ZIP manifest version
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, zipfile
+          with open('version.json', 'r', encoding='utf-8') as f:
+              ver = json.load(f)
+          for key in ('version', 'sha256Zip', 'sha256Crx', 'zipUrl'):
+              assert ver.get(key), f'Missing {key} in version.json'
+          assert ver['zipUrl'].startswith('https://raw.githubusercontent.com/thanhtran209/bi-tax-updates/'), 'Invalid zipUrl'
+          def sha256(path):
+              h = hashlib.sha256()
+              with open(path, 'rb') as fp:
+                  for chunk in iter(lambda: fp.read(65536), b''):
+                      h.update(chunk)
+              return h.hexdigest()
+          zip_hash = sha256('bi-tax-latest.zip')
+          crx_hash = sha256('bi-tax.crx')
+          assert zip_hash == ver['sha256Zip'].lower(), f'ZIP SHA-256 mismatch: {zip_hash} != {ver["sha256Zip"]}'
+          assert crx_hash == ver['sha256Crx'].lower(), f'CRX SHA-256 mismatch: {crx_hash} != {ver["sha256Crx"]}'
+          with zipfile.ZipFile('bi-tax-latest.zip') as zf:
+              manifest = json.loads(zf.read('manifest.json').decode('utf-8'))
+          assert manifest.get('version') == ver['version'], f'Manifest version mismatch: {manifest.get("version")} != {ver["version"]}'
+          print(f'Verified Bi Tax release v{ver["version"]} (ZIP & CRX hashes and manifest version match)')
+          PY
